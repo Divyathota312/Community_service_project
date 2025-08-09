@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aquaculture Biosecurity Chatbot</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="chat-page">
+    
+    <h1>Aquaculture Biosecurity Chatbot</h1>
+  
+    <div id="chat-box">
+        
+    </div>
+    
+    
+    <div id="prompt-suggestions">
+        <button onclick="promptChat('What are common aquaculture diseases?')">Common Diseases</button>
+        <button onclick="promptChat('How can I prevent disease spread in aquaculture?')">Prevention Tips</button>
+        <button onclick="promptChat('What is biosecurity in aquaculture?')">What is Biosecurity?</button>
+    </div>
+    
+    
+    <form id="chat-form">
+        <input type="text" id="user-input" placeholder="Type your question here..." />
+        <button type="submit">Send</button>
+    </form>
+    <script>
+        const chatBox = document.getElementById('chat-box');
+        const chatForm = document.getElementById('chat-form');
+        const userInput = document.getElementById('user-input');
+
+        // Display a welcome message with guidance
+        function displayMessage(sender, message) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = sender;
+            messageDiv.textContent = `${sender}: ${message}`;
+            chatBox.appendChild(messageDiv);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+        
+        // Initial greeting from the bot
+        displayMessage('Biosecurity Bot', 'Hi! I’m here to answer your questions about aquaculture biosecurity. Try asking things like: "What are common diseases in aquaculture?" or "How can I prevent disease spread?"');
+
+        // Prompt suggestions button click handler
+        function promptChat(message) {
+            userInput.value = message;
+            chatForm.dispatchEvent(new Event('submit'));
+        }
+
+        // Handle form submission for user input
+        chatForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const message = userInput.value.trim();
+            if (!message) return;
+            displayMessage('You', message);
+            userInput.value = '';
+
+            const botReply = await getBotResponse(message);
+            displayMessage('Biosecurity Bot', botReply);
+        });
+
+        // Keyword-based response logic
+        async function getBotResponse(userMessage) {
+            const lowerMessage = userMessage.toLowerCase();
+
+            // Keyword-based responses
+            if (lowerMessage.includes('biosecurity')) {
+                return 'Biosecurity is essential for preventing disease outbreaks in aquaculture. Would you like tips on specific practices?';
+            } else if (lowerMessage.includes('disease')) {
+                return 'Common diseases in aquaculture include Fish Tuberculosis, White Spot Disease, and VHS. Would you like more details on these?';
+            } else if (lowerMessage.includes('prevent') || lowerMessage.includes('precautions')) {
+                return 'To prevent disease, maintain water quality, disinfect equipment, and quarantine new stock. Let me know if you need more tips!';
+            }
+
+            // Follow-up and open-ended responses
+            if (lowerMessage.includes('tell me more')) {
+                return 'I’d be happy to! Are you interested in disease prevention, types of diseases, or biosecurity practices?';
+            }
+
+            if (lowerMessage.includes('tips')) {
+                return 'Here are some tips: Keep your equipment clean, ensure proper filtration, and monitor water quality. Would you like advice on quarantining new stock?';
+            }
+
+            // Default response for unrecognized input
+            return 'I didn’t quite get that. Try asking about aquaculture diseases or biosecurity practices.';
+        }
+    </script>
+
+</body>
+</html>
